@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Modelos de sites profissionais para negócios locais em Armação dos Búzios. Escolha o seu e fale com Pedro Reis pelo WhatsApp." />
+  <meta name="theme-color" content="#08111f" />
+  <title>Pedro Reis | Criação de Sites</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #08111f;
+      --ink-soft: #0d1a2d;
+      --panel: #10243b;
+      --panel-light: #16314d;
+      --line: rgba(215, 232, 241, .14);
+      --text: #f4f8f9;
+      --muted: #9db0bd;
+      --gold: #d9b77a;
+      --gold-soft: #f0d39b;
+      --green: #25d366;
+      --green-deep: #1ca851;
+      --coral: #f19b7c;
+      --white: #fff;
+      --radius: 20px;
+      --shadow: 0 22px 70px rgba(0, 0, 0, .25);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--ink); color: var(--text); font-family: Inter, sans-serif; line-height: 1.6; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .container { width: min(1160px, calc(100% - 40px)); margin: 0 auto; }
+    .eyebrow { color: var(--gold); font-size: .73rem; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
+    .section { padding: 92px 0; position: relative; }
+    .section-heading { max-width: 650px; margin-bottom: 38px; }
+    .section-heading h2 { margin: 12px 0 14px; font: 700 clamp(2rem, 4vw, 3.35rem)/1.1 'Plus Jakarta Sans', sans-serif; letter-spacing: -.055em; }
+    .section-heading p { color: var(--muted); margin: 0; font-size: 1.02rem; }
+
+    header { background: rgba(8, 17, 31, .86); border-bottom: 1px solid var(--line); backdrop-filter: blur(18px); left: 0; position: fixed; right: 0; top: 0; z-index: 10; }
+    .nav { align-items: center; display: flex; justify-content: space-between; min-height: 74px; }
+    .brand { align-items: center; display: inline-flex; gap: 11px; font: 700 .88rem 'Plus Jakarta Sans', sans-serif; letter-spacing: -.02em; }
+    .brand-mark { align-items: center; border: 1px solid rgba(217, 183, 122, .65); border-radius: 50%; color: var(--gold-soft); display: inline-flex; font-size: .68rem; height: 34px; justify-content: center; position: relative; width: 34px; }
+    .brand-mark::after { border: 1px solid rgba(217, 183, 122, .25); border-radius: 50%; content: ''; inset: -5px; position: absolute; }
+    .nav-links { display: none; gap: 26px; }
+    .nav-links a { color: var(--muted); font-size: .82rem; transition: color .25s ease; }
+    .nav-links a:hover { color: var(--white); }
+    .nav-whatsapp { align-items: center; display: inline-flex; gap: 8px; font-size: .78rem; padding: 11px 14px; }
+
+    .btn { align-items: center; border: 1px solid transparent; border-radius: 999px; cursor: pointer; display: inline-flex; font-size: .87rem; font-weight: 700; gap: 9px; justify-content: center; padding: 14px 19px; transition: transform .25s ease, box-shadow .25s ease, background .25s ease, border-color .25s ease; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: var(--green); box-shadow: 0 11px 28px rgba(37, 211, 102, .18); color: #06130b; }
+    .btn-primary:hover { background: #4ae27f; box-shadow: 0 15px 34px rgba(37, 211, 102, .27); }
+    .btn-outline { border-color: var(--line); color: var(--text); }
+    .btn-outline:hover { border-color: rgba(217, 183, 122, .55); background: rgba(217, 183, 122, .08); }
+    .btn-gold { background: var(--gold); color: var(--ink); }
+    .btn-gold:hover { background: var(--gold-soft); }
+    .btn-small { font-size: .75rem; padding: 10px 13px; }
+    .btn svg { height: 16px; width: 16px; }
+
+    .hero { min-height: 760px; overflow: hidden; padding: 170px 0 100px; position: relative; }
+    .hero::before { background: radial-gradient(circle, rgba(217,183,122,.12) 0, rgba(217,183,122,0) 63%); content: ''; height: 600px; position: absolute; right: -220px; top: 0; width: 600px; }
+    .hero::after { background: linear-gradient(125deg, rgba(37, 211, 102, .07), transparent 42%); content: ''; inset: 0; pointer-events: none; position: absolute; }
+    .hero-grid { align-items: center; display: grid; gap: 55px; position: relative; z-index: 1; }
+    .hero-copy { max-width: 670px; }
+    .location-pill { align-items: center; border: 1px solid rgba(217,183,122,.25); border-radius: 99px; color: var(--gold-soft); display: inline-flex; font-size: .73rem; gap: 9px; margin-bottom: 24px; padding: 8px 13px; }
+    .location-pill span { background: var(--green); border-radius: 50%; box-shadow: 0 0 0 5px rgba(37,211,102,.1); height: 7px; width: 7px; }
+    h1 { font: 800 clamp(2.55rem, 7vw, 5.65rem)/1.02 'Plus Jakarta Sans', sans-serif; letter-spacing: -.075em; margin: 0 0 24px; max-width: 780px; }
+    h1 em { color: var(--gold-soft); font-style: normal; }
+    .hero-subtitle { color: var(--muted); font-size: clamp(1rem, 2vw, 1.14rem); max-width: 590px; margin: 0 0 31px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero-proof { align-items: center; display: flex; flex-wrap: wrap; gap: 15px; margin-top: 31px; }
+    .proof-avatars { display: flex; }
+    .proof-avatar { align-items: center; background: var(--panel-light); border: 2px solid var(--ink); border-radius: 50%; color: var(--gold-soft); display: flex; font-size: .68rem; height: 29px; justify-content: center; margin-left: -7px; width: 29px; }
+    .proof-avatar:first-child { margin-left: 0; background: #756142; }
+    .proof-avatar:nth-child(2) { background: #4c7280; }
+    .proof-avatar:nth-child(3) { background: #8a6452; }
+    .proof-copy { color: var(--muted); font-size: .76rem; }
+    .proof-copy strong { color: var(--text); display: block; font-size: .8rem; }
+    .hero-showcase { min-height: 385px; position: relative; }
+    .showcase-glow { background: var(--gold); border-radius: 50%; filter: blur(70px); height: 150px; opacity: .16; position: absolute; right: 8%; top: 8%; width: 150px; }
+    .browser-card { background: #eef1ef; border: 5px solid rgba(255,255,255,.15); border-radius: 16px; box-shadow: var(--shadow); color: #172432; overflow: hidden; position: absolute; width: 90%; }
+    .browser-card.main { left: 0; top: 30px; transform: rotate(-3deg); }
+    .browser-card.back { background: #dfe6ec; opacity: .7; right: 0; top: 0; transform: rotate(7deg) scale(.82); }
+    .browser-top { align-items: center; background: #fff; display: flex; gap: 5px; padding: 9px 11px; }
+    .browser-dot { background: #ff887b; border-radius: 50%; height: 6px; width: 6px; }
+    .browser-dot:nth-child(2) { background: #f5c96b; }
+    .browser-dot:nth-child(3) { background: #6dd792; }
+    .browser-url { background: #eef1f2; border-radius: 3px; color: #8b9ba4; flex: 1; font-size: 6px; margin-left: 8px; padding: 4px 8px; }
+    .mockup-content { display: grid; gap: 14px; grid-template-columns: .8fr 1.2fr; min-height: 255px; padding: 20px; }
+    .mockup-brand { color: #142d3b; font: 800 14px 'Plus Jakarta Sans', sans-serif; letter-spacing: -.06em; }
+    .mockup-label { color: #7e8b8d; font-size: 7px; letter-spacing: .1em; margin-top: 35px; text-transform: uppercase; }
+    .mockup-title { color: #153c48; font: 800 22px/1.03 'Plus Jakarta Sans', sans-serif; letter-spacing: -.07em; margin: 5px 0 13px; }
+    .mockup-line { background: #bdd2cf; border-radius: 9px; height: 5px; margin-bottom: 5px; width: 77%; }
+    .mockup-line.short { width: 52%; }
+    .mockup-cta { background: #163f40; border-radius: 99px; color: #fff; display: inline-block; font-size: 7px; margin-top: 16px; padding: 7px 11px; }
+    .mockup-photo { background: linear-gradient(145deg, #dbb98a, #728f91 54%, #294e53); border-radius: 8px; min-height: 218px; position: relative; overflow: hidden; }
+    .mockup-photo::before { background: rgba(255,255,255,.15); content: ''; height: 180%; left: 48%; position: absolute; top: -30%; transform: rotate(26deg); width: 32%; }
+    .mockup-tag { background: rgba(255,255,255,.75); border-radius: 3px; bottom: 9px; color: #244348; font-size: 6px; left: 9px; padding: 5px 7px; position: absolute; }
+
+    .strip { background: var(--gold); color: var(--ink); overflow: hidden; padding: 12px 0; }
+    .strip-inner { align-items: center; display: flex; gap: 30px; justify-content: center; white-space: nowrap; }
+    .strip strong { font: 700 .78rem 'Plus Jakarta Sans', sans-serif; }
+    .strip span { color: rgba(8,17,31,.5); font-size: .7rem; }
+
+    .models-section { background: linear-gradient(180deg, var(--ink), #0a1728); }
+    .section-topline { align-items: end; display: flex; justify-content: space-between; gap: 20px; }
+    .filter-list { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 30px; }
+    .filter-btn { background: transparent; border: 1px solid var(--line); border-radius: 99px; color: var(--muted); cursor: pointer; font-size: .76rem; padding: 9px 14px; transition: all .25s ease; }
+    .filter-btn:hover, .filter-btn.active { background: rgba(217,183,122,.13); border-color: rgba(217,183,122,.58); color: var(--gold-soft); }
+    .models-grid { display: grid; gap: 18px; grid-template-columns: 1fr; }
+    .model-card { background: linear-gradient(155deg, rgba(22,49,77,.82), rgba(13,28,47,.95)); border: 1px solid var(--line); border-radius: var(--radius); display: flex; flex-direction: column; overflow: hidden; transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease; }
+    .model-card:hover { border-color: rgba(217,183,122,.45); box-shadow: 0 19px 42px rgba(0,0,0,.22); transform: translateY(-6px); }
+    .model-card[hidden] { display: none; }
+    .model-cover { min-height: 198px; overflow: hidden; padding: 22px; position: relative; }
+    .model-cover::after { border: 1px solid rgba(255,255,255,.15); border-radius: 50%; content: ''; height: 160px; position: absolute; right: -55px; top: -65px; width: 160px; }
+    .cover-beauty { background: linear-gradient(135deg, #6f5962, #d5af94 80%); }
+    .cover-barber { background: linear-gradient(135deg, #1a2431, #8e6b4e); }
+    .cover-health { background: linear-gradient(135deg, #548182, #d9d6c8); }
+    .cover-local { background: linear-gradient(135deg, #263f5f, #edaa73); }
+    .cover-exclusive { align-items: flex-start; background: linear-gradient(135deg, #103a43, #0d1d32); display: flex; flex-direction: column; justify-content: flex-end; }
+    .cover-window { background: rgba(255,255,255,.84); border-radius: 10px; box-shadow: 0 12px 25px rgba(0,0,0,.14); color: #152733; max-width: 215px; overflow: hidden; position: relative; transform: rotate(-3deg); z-index: 1; }
+    .cover-barber .cover-window { transform: rotate(3deg); }
+    .cover-health .cover-window { transform: rotate(-2deg); }
+    .cover-local .cover-window { transform: rotate(2deg); }
+    .cover-window-top { background: rgba(255,255,255,.68); display: flex; gap: 4px; padding: 7px 9px; }
+    .cover-window-top i { background: #ef806d; border-radius: 50%; height: 5px; width: 5px; }
+    .cover-window-top i:nth-child(2) { background: #e4bd57; }
+    .cover-window-top i:nth-child(3) { background: #67c179; }
+    .cover-window-body { display: grid; gap: 8px; grid-template-columns: 1fr .65fr; padding: 12px; }
+    .cover-window-kicker { color: #88745a; font-size: 6px; letter-spacing: .08em; text-transform: uppercase; }
+    .cover-window-title { font: 800 14px/1.05 'Plus Jakarta Sans', sans-serif; letter-spacing: -.06em; margin: 4px 0 9px; }
+    .cover-window-text { background: #ccd4d0; border-radius: 3px; height: 4px; margin: 4px 0; width: 80%; }
+    .cover-window-text.short { width: 55%; }
+    .cover-window-image { background: rgba(34,67,69,.6); border-radius: 5px; min-height: 96px; }
+    .cover-barber .cover-window-image { background: linear-gradient(150deg, #30271f, #b18b66); }
+    .cover-health .cover-window-image { background: linear-gradient(150deg, #b3d0c7, #f2eee0); }
+    .cover-local .cover-window-image { background: linear-gradient(150deg, #d67d53, #344e70); }
+    .cover-exclusive .cover-window { background: rgba(255,255,255,.08); color: white; transform: none; }
+    .exclusive-plus { color: var(--gold-soft); font-size: 2.2rem; line-height: 1; }
+    .cover-code { bottom: 16px; color: rgba(255,255,255,.72); font-size: .66rem; letter-spacing: .1em; position: absolute; right: 18px; text-transform: uppercase; }
+    .model-body { display: flex; flex: 1; flex-direction: column; padding: 21px; }
+    .tag { color: var(--gold-soft); font-size: .68rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    .model-card h3 { font: 700 1.18rem/1.2 'Plus Jakarta Sans', sans-serif; letter-spacing: -.045em; margin: 8px 0 8px; }
+    .model-card p { color: var(--muted); font-size: .83rem; margin: 0; }
+    .model-actions { display: flex; gap: 8px; margin-top: 22px; }
+    .model-actions .btn { flex: 1; }
+    .model-actions .btn-outline { font-weight: 600; }
+
+    .process-section { border-top: 1px solid var(--line); }
+    .process-grid { display: grid; gap: 16px; grid-template-columns: 1fr; }
+    .process-card { border-left: 1px solid rgba(217,183,122,.45); padding: 4px 0 4px 20px; }
+    .process-number { color: var(--gold); font: 700 .75rem 'Plus Jakarta Sans', sans-serif; letter-spacing: .1em; }
+    .process-card h3 { font: 700 1.15rem 'Plus Jakarta Sans', sans-serif; letter-spacing: -.04em; margin: 14px 0 8px; }
+    .process-card p { color: var(--muted); font-size: .85rem; margin: 0; }
+
+    .plans-section { background: #f0e9dc; color: var(--ink); }
+    .plans-section .section-heading p { color: #68747a; }
+    .plans-grid { display: grid; gap: 18px; grid-template-columns: 1fr; }
+    .plan-card { background: #fffaf3; border: 1px solid rgba(8,17,31,.11); border-radius: var(--radius); padding: 27px; position: relative; }
+    .plan-card.featured { background: var(--ink-soft); color: var(--text); box-shadow: 0 20px 55px rgba(8,17,31,.16); }
+    .plan-label { background: var(--gold); border-radius: 99px; color: var(--ink); font-size: .66rem; font-weight: 800; padding: 6px 10px; position: absolute; right: 20px; text-transform: uppercase; top: -12px; }
+    .plan-card h3 { font: 700 1.3rem 'Plus Jakarta Sans', sans-serif; letter-spacing: -.05em; margin: 0 0 18px; }
+    .plan-price { font: 800 2.4rem/1 'Plus Jakarta Sans', sans-serif; letter-spacing: -.07em; margin-bottom: 23px; }
+    .plan-price small { color: var(--muted); display: block; font: 500 .77rem Inter, sans-serif; letter-spacing: 0; margin-bottom: 7px; text-decoration: line-through; }
+    .featured .plan-price small { color: #7890a0; }
+    .plan-price span { font-size: 1rem; font-weight: 600; letter-spacing: -.02em; }
+    .plan-list { border-top: 1px solid rgba(8,17,31,.11); list-style: none; margin: 0 0 25px; padding: 16px 0 0; }
+    .featured .plan-list { border-color: var(--line); }
+    .plan-list li { align-items: flex-start; display: flex; font-size: .82rem; gap: 9px; margin: 11px 0; }
+    .plan-list li::before { color: var(--green-deep); content: '✓'; font-weight: 800; }
+    .featured .plan-list li::before { color: var(--green); }
+    .plan-card .btn { width: 100%; }
+
+    .faq-section { background: #f0e9dc; color: var(--ink); padding-top: 20px; }
+    .faq-wrap { display: grid; gap: 42px; grid-template-columns: 1fr; }
+    .faq-section .section-heading { margin: 0; }
+    .faq-item { border-bottom: 1px solid rgba(8,17,31,.14); }
+    .faq-question { align-items: center; background: transparent; border: 0; color: var(--ink); cursor: pointer; display: flex; font: 700 .95rem 'Plus Jakarta Sans', sans-serif; justify-content: space-between; padding: 18px 0; text-align: left; width: 100%; }
+    .faq-question span:last-child { color: #80909a; font-size: 1.3rem; font-weight: 400; transition: transform .25s ease; }
+    .faq-answer { color: #65727a; font-size: .86rem; max-height: 0; overflow: hidden; transition: max-height .3s ease, padding-bottom .3s ease; }
+    .faq-item.open .faq-answer { max-height: 120px; padding-bottom: 18px; }
+    .faq-item.open .faq-question span:last-child { transform: rotate(45deg); }
+
+    footer { background: var(--ink); border-top: 1px solid var(--line); padding: 55px 0 30px; }
+    .footer-main { display: grid; gap: 38px; grid-template-columns: 1fr; }
+    .footer-brand p { color: var(--muted); font-size: .82rem; margin: 17px 0 0; max-width: 300px; }
+    .footer-col h4 { color: var(--gold-soft); font: 700 .72rem 'Plus Jakarta Sans', sans-serif; letter-spacing: .12em; margin: 0 0 13px; text-transform: uppercase; }
+    .footer-col p, .footer-col a { color: var(--muted); display: block; font-size: .82rem; margin: 7px 0; }
+    .footer-col a:hover { color: var(--white); }
+    .footer-bottom { border-top: 1px solid var(--line); color: #637687; display: flex; flex-wrap: wrap; font-size: .72rem; justify-content: space-between; margin-top: 45px; padding-top: 20px; gap: 10px; }
+    .floating-whatsapp { align-items: center; background: var(--green); border-radius: 50%; bottom: 19px; box-shadow: 0 9px 24px rgba(0,0,0,.3); color: #06130b; display: flex; height: 53px; justify-content: center; position: fixed; right: 19px; transition: transform .25s ease, background .25s ease; width: 53px; z-index: 9; }
+    .floating-whatsapp:hover { background: #4ae27f; transform: translateY(-3px); }
+    .floating-whatsapp svg { height: 25px; width: 25px; }
+    .reveal { opacity: 0; transform: translateY(20px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+    .empty-state { color: var(--muted); grid-column: 1/-1; padding: 25px; text-align: center; }
+
+    @media (min-width: 680px) {
+      .container { width: min(1160px, calc(100% - 72px)); }
+      .models-grid { grid-template-columns: repeat(2, 1fr); }
+      .process-grid { grid-template-columns: repeat(3, 1fr); }
+      .plans-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-main { grid-template-columns: 1.4fr 1fr 1fr; }
+      .faq-wrap { grid-template-columns: .75fr 1.25fr; }
+    }
+    @media (min-width: 900px) {
+      .nav-links { display: flex; }
+      .hero-grid { grid-template-columns: 1.08fr .92fr; }
+      .hero-showcase { min-height: 440px; }
+      .browser-card { width: 96%; }
+      .models-grid { grid-template-columns: repeat(3, 1fr); }
+      .model-card:last-child { grid-column: auto; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#top" aria-label="Pedro Reis, início"><span class="brand-mark">PR</span><span>Pedro Reis <span style="color:var(--gold)">|</span> Criação de Sites</span></a>
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a href="#modelos">Modelos</a><a href="#processo">Como funciona</a><a href="#planos">Planos</a>
+      </nav>
+      <a class="btn btn-primary btn-small nav-whatsapp" href="https://wa.me/5522998666556" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 11.5a8.5 8.5 0 0 1-12.7 7.4L4 20l1.1-3.2A8.5 8.5 0 1 1 20 11.5Z"/><path d="M8.8 8.6c.2-.4.4-.4.7-.4h.5c.2 0 .4.1.5.4l.6 1.4c.1.2.1.4-.1.6l-.5.6c.6 1.1 1.4 1.8 2.5 2.3l.5-.5c.2-.2.4-.2.6-.1l1.4.6c.2.1.4.3.3.6-.2.8-.9 1.2-1.5 1.2-2.4-.2-5.8-3.4-5.8-5.8 0-.5.3-.8.3-.9Z"/></svg>WhatsApp</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <div class="location-pill"><span></span> Armação dos Búzios - RJ&nbsp; • &nbsp;Entrega em até 48h</div>
+          <h1>Seu próximo cliente pode estar a um <em>clique.</em></h1>
+          <p class="hero-subtitle">Escolha o visual do seu novo site. Entregamos pronto para atrair clientes no WhatsApp — com estética profissional, velocidade e a cara do seu negócio.</p>
+          <div class="hero-actions"><a class="btn btn-primary" href="#modelos">Ver modelos disponíveis <span>↗</span></a><a class="btn btn-outline" href="https://wa.me/5522998666556" target="_blank" rel="noopener">Falar comigo no WhatsApp</a></div>
+          <div class="hero-proof"><div class="proof-avatars"><span class="proof-avatar">A</span><span class="proof-avatar">M</span><span class="proof-avatar">R</span></div><div class="proof-copy"><strong>Feito para negócios locais</strong>Mais presença. Mais confiança. Mais contatos.</div></div>
+        </div>
+        <div class="hero-showcase reveal" aria-label="Prévia de um site demonstrativo">
+          <div class="showcase-glow"></div><div class="browser-card back"><div class="browser-top"><i class="browser-dot"></i><i class="browser-dot"></i><i class="browser-dot"></i><div class="browser-url"></div></div><div class="mockup-content"></div></div>
+          <div class="browser-card main"><div class="browser-top"><i class="browser-dot"></i><i class="browser-dot"></i><i class="browser-dot"></i><div class="browser-url">seunegocio.com.br</div></div><div class="mockup-content"><div><div class="mockup-brand">Essenza</div><div class="mockup-label">Beleza & bem-estar</div><div class="mockup-title">Seu tempo de se cuidar.</div><div class="mockup-line"></div><div class="mockup-line short"></div><div class="mockup-cta">Agendar horário</div></div><div class="mockup-photo"><span class="mockup-tag">experiência Essenza</span></div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="strip"><div class="strip-inner"><strong>Design que faz seu negócio ser lembrado</strong><span>✦</span><strong>Mobile-first</strong><span>✦</span><strong>WhatsApp no centro</strong><span>✦</span><strong>Feito em Búzios</strong></div></div>
+
+    <section class="section models-section" id="modelos"><div class="container">
+      <div class="section-heading reveal"><div class="eyebrow">A vitrine</div><h2>Um estilo para cada negócio.</h2><p>Explore os modelos demonstrativos, escolha o que combina com sua marca e comece a conversa. O conteúdo é adaptado para você.</p></div>
+      <div class="filter-list reveal" role="group" aria-label="Filtrar modelos"><button class="filter-btn active" data-filter="Todos">Todos</button><button class="filter-btn" data-filter="Salões & Beleza">Salões & Beleza</button><button class="filter-btn" data-filter="Barbearias">Barbearias</button><button class="filter-btn" data-filter="Saúde & Estética">Saúde & Estética</button><button class="filter-btn" data-filter="Comércio & Serviços">Comércio & Serviços</button></div>
+      <div class="models-grid" id="models-grid"></div>
+    </div></section>
+
+    <section class="section process-section" id="processo"><div class="container"><div class="section-heading reveal"><div class="eyebrow">Sem complicação</div><h2>Do “gostei” ao site no ar.</h2><p>Você escolhe o caminho. Eu cuido da parte técnica para seu negócio começar a aparecer melhor.</p></div><div class="process-grid"><article class="process-card reveal"><div class="process-number">01 / ESCOLHA</div><h3>Você escolhe o modelo</h3><p>Navegue pela vitrine e escolha o visual que mais combina com a sua empresa e com o público que você quer atrair.</p></article><article class="process-card reveal"><div class="process-number">02 / ENVIE</div><h3>Manda suas fotos e dados</h3><p>Envie pelo WhatsApp sua logo, serviços, endereço, horário de atendimento e tudo que faz seu negócio ser único.</p></article><article class="process-card reveal"><div class="process-number">03 / PUBLIQUE</div><h3>No ar em até 48 horas</h3><p>Você recebe um site rápido, otimizado para celular e pronto para divulgar no Instagram, Google e WhatsApp.</p></article></div></div></section>
+
+    <section class="section plans-section" id="planos"><div class="container"><div class="section-heading reveal"><div class="eyebrow">Investimento</div><h2>Presença profissional que cabe no começo.</h2><p>Escolha a opção ideal para o momento do seu negócio. Sem mensalidade escondida para começar.</p></div><div class="plans-grid"><article class="plan-card featured reveal"><div class="plan-label">Mais escolhido</div><h3>Página Profissional</h3><div class="plan-price"><small>De R$ 490</small>R$ 350</div><ul class="plan-list"><li>Design moderno mobile-first</li><li>Botão direto para o WhatsApp</li><li>Seção de serviços e fotos</li><li>Localização no mapa</li><li>Entrega em até 48h</li></ul><a class="btn btn-primary" href="https://wa.me/5522998666556?text=Ol%C3%A1%20Pedro!%20Quero%20a%20P%C3%A1gina%20Profissional%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener">Quero esta página <span>↗</span></a></article><article class="plan-card reveal"><h3>Site Completo / Exclusivo</h3><div class="plan-price">A partir de <span>R$ 600</span></div><ul class="plan-list"><li>Projeto 100% personalizado</li><li>Múltiplas seções e galeria</li><li>Depoimentos e FAQ</li><li>Otimização básica para o Google</li><li>Suporte prioritário</li></ul><a class="btn btn-outline" href="https://wa.me/5522998666556?text=Ol%C3%A1%20Pedro!%20Quero%20pedir%20um%20or%C3%A7amento%20para%20um%20Site%20Completo%20e%20Exclusivo." target="_blank" rel="noopener">Pedir orçamento no WhatsApp <span>↗</span></a></article></div></div></section>
+
+    <section class="section faq-section"><div class="container faq-wrap"><div class="section-heading reveal"><div class="eyebrow">Dúvidas comuns</div><h2>Pode perguntar.</h2><p>Se a sua dúvida não estiver aqui, me chama no WhatsApp e eu explico sem enrolação.</p></div><div class="faq-list reveal"><div class="faq-item"><button class="faq-question" aria-expanded="false">Preciso ter domínio próprio?<span>+</span></button><div class="faq-answer">Não para começar. Posso colocar seu site em um endereço provisório e também te orientar na compra e configuração de um domínio próprio.</div></div><div class="faq-item"><button class="faq-question" aria-expanded="false">Em quanto tempo meu site fica pronto?<span>+</span></button><div class="faq-answer">A Página Profissional fica pronta em até 48 horas depois que eu recebo suas fotos, textos e dados principais.</div></div><div class="faq-item"><button class="faq-question" aria-expanded="false">Funciona bem no celular?<span>+</span></button><div class="faq-answer">Sim. Todos os modelos são pensados primeiro para o celular, onde a maioria dos clientes chega pelo Instagram ou WhatsApp.</div></div><div class="faq-item"><button class="faq-question" aria-expanded="false">Posso alterar fotos e preços depois?<span>+</span></button><div class="faq-answer">Sim. Você pode me chamar para atualizar fotos, serviços, valores, horários e outras informações sempre que precisar.</div></div></div></div></section>
+  </main>
+
+  <footer><div class="container"><div class="footer-main"><div class="footer-brand"><a class="brand" href="#top"><span class="brand-mark">PR</span><span>Pedro Reis <span style="color:var(--gold)">|</span> Criação de Sites</span></a><p>Sites claros, bonitos e prontos para transformar visitas em conversas para negócios locais.</p></div><div class="footer-col"><h4>Atendimento</h4><p>Online e presencial em<br>Armação dos Búzios - RJ</p><a href="https://wa.me/5522998666556" target="_blank" rel="noopener">WhatsApp (22) 99866-6556</a></div><div class="footer-col"><h4>Contato</h4><a href="mailto:ecosig.servicos@gmail.com">ecosig.servicos@gmail.com</a><a href="#modelos">Ver modelos</a><a href="#planos">Conhecer planos</a></div></div><div class="footer-bottom"><span>© 2026 Pedro Reis. Todos os direitos reservados.</span><span>Feito com cuidado em Búzios.</span></div></div></footer>
+  <a class="floating-whatsapp" href="https://wa.me/5522998666556" target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 11.5a8.5 8.5 0 0 1-12.7 7.4L4 20l1.1-3.2A8.5 8.5 0 1 1 20 11.5Z"/><path d="M8.8 8.6c.2-.4.4-.4.7-.4h.5c.2 0 .4.1.5.4l.6 1.4c.1.2.1.4-.1.6l-.5.6c.6 1.1 1.4 1.8 2.5 2.3l.5-.5c.2-.2.4-.2.6-.1l1.4.6c.2.1.4.3.3.6-.2.8-.9 1.2-1.5 1.2-2.4-.2-5.8-3.4-5.8-5.8 0-.5.3-.8.3-.9Z"/></svg></a>
+
+  <script>
+    const whatsappNumber = '5522998666556';
+
+    // Catálogo principal: para adicionar um novo site, copie um objeto e atualize os sete campos abaixo.
+    const modelos = [
+      { id: 1, nome: 'Modelo 01 — Salão Elegance', categoria: 'Salões & Beleza', descricao: 'Uma presença sofisticada para salões que vendem experiência, cuidado e autoestima.', imagem: 'beauty', linkDemo: '#', mensagemWhatsapp: 'Olá Pedro! Gostei do Modelo 01 (Salão Elegance) e quero saber como fica para o meu negócio.' },
+      { id: 2, nome: 'Modelo 02 — Barbearia Clássica', categoria: 'Barbearias', descricao: 'Visual marcante, serviços organizados e agendamento fácil para sua barbearia.', imagem: 'barber', linkDemo: '#', mensagemWhatsapp: 'Olá Pedro! Gostei do Modelo 02 (Barbearia Clássica) e quero saber como fica para o meu negócio.' },
+      { id: 3, nome: 'Modelo 03 — Estética & Clínica', categoria: 'Saúde & Estética', descricao: 'Leveza e confiança para clínicas, estúdios de estética e profissionais da saúde.', imagem: 'health', linkDemo: '#', mensagemWhatsapp: 'Olá Pedro! Gostei do Modelo 03 (Estética & Clínica) e quero saber como fica para o meu negócio.' },
+      { id: 4, nome: 'Modelo 04 — Comércio Local', categoria: 'Comércio & Serviços', descricao: 'Mostre seus produtos, serviços, localização e diferenciais em uma página objetiva.', imagem: 'local', linkDemo: '#', mensagemWhatsapp: 'Olá Pedro! Gostei do Modelo 04 (Comércio Local) e quero saber como fica para o meu negócio.' }
+    ];
+
+    const coverCopy = { beauty: 'ELEGANCE', barber: 'CLASSIC', health: 'CLÍNICA', local: 'LOCAL' };
+    const grid = document.querySelector('#models-grid');
+
+    function whatsappLink(message) { return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`; }
+    function coverMarkup(model) {
+      return `<div class="model-cover cover-${model.imagem}"><div class="cover-window"><div class="cover-window-top"><i></i><i></i><i></i></div><div class="cover-window-body"><div><div class="cover-window-kicker">${coverCopy[model.imagem]}</div><div class="cover-window-title">${model.nome.split('—')[1].trim()}</div><div class="cover-window-text"></div><div class="cover-window-text short"></div></div><div class="cover-window-image"></div></div></div><div class="cover-code">PR / 0${model.id}</div></div>`;
+    }
+    function renderModels(filter = 'Todos') {
+      const visible = modelos.filter(model => filter === 'Todos' || model.categoria === filter);
+      grid.innerHTML = visible.length ? visible.map(model => `<article class="model-card reveal visible">${coverMarkup(model)}<div class="model-body"><div class="tag">${model.categoria}</div><h3>${model.nome}</h3><p>${model.descricao}</p><div class="model-actions"><a class="btn btn-outline btn-small" href="${model.linkDemo}">Ver demo ao vivo</a><a class="btn btn-primary btn-small" href="${whatsappLink(model.mensagemWhatsapp)}" target="_blank" rel="noopener">Quero este modelo</a></div></div></article>`).join('') : '<div class="empty-state">Nenhum modelo nesta categoria ainda.</div>';
+      grid.insertAdjacentHTML('beforeend', `<article class="model-card exclusive-card reveal visible"><div class="model-cover cover-exclusive"><div class="exclusive-plus">+</div><div class="cover-code">DO ZERO / 05</div></div><div class="model-body"><div class="tag">Projeto personalizado</div><h3>Quer um modelo exclusivo?</h3><p>Se nenhum estilo traduz sua ideia, criamos um projeto do zero com a sua identidade.</p><div class="model-actions"><a class="btn btn-gold btn-small" href="${whatsappLink('Olá Pedro! Quero pedir um projeto exclusivo, criado do zero para o meu negócio.')}" target="_blank" rel="noopener">Falar sobre meu projeto</a></div></div></article>`);
+    }
+    renderModels();
+
+    document.querySelectorAll('.filter-btn').forEach(button => button.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(item => item.classList.remove('active'));
+      button.classList.add('active');
+      renderModels(button.dataset.filter);
+    }));
+
+    document.querySelectorAll('.faq-question').forEach(question => question.addEventListener('click', () => {
+      const item = question.parentElement;
+      const isOpen = item.classList.toggle('open');
+      question.setAttribute('aria-expanded', isOpen);
+    }));
+
+    const observer = new IntersectionObserver(entries => entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); }), { threshold: .1 });
+    document.querySelectorAll('.reveal').forEach(element => observer.observe(element));
+  </script>
+</body>
+</html>
